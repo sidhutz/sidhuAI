@@ -1,0 +1,7 @@
+{
+  "assistant_name": "Sidhu",
+  "hotword": "heyy sidhu",
+  "alpha_vantage_api_key": "demo",
+  "groq_api_key": "YOUR_GROQ_API_KEY",
+  "groq_model": "llama-3.3-70b-versatile"
+}

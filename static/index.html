@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidhu AI Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="assistant-panel">
+      <div class="top-bar">
+        <div>
+          <p class="eyebrow">Voice Assistant</p>
+          <h1 id="assistantTitle">Sidhu</h1>
+        </div>
+        <button id="voiceToggle" class="ghost-btn">Start Listening</button>
+      </div>
+
+      <div class="orb-wrap">
+        <button id="orbButton" class="orb" aria-label="Activate assistant">
+          <span class="orb-core"></span>
+          <span class="orb-ring ring-one"></span>
+          <span class="orb-ring ring-two"></span>
+        </button>
+      </div>
+
+      <div class="status-card">
+        <p class="status-label">Status</p>
+        <p id="statusText" class="status-text">Say the hotword to wake me up.</p>
+        <p id="hotwordText" class="muted"></p>
+      </div>
+
+      <form id="commandForm" class="command-form">
+        <input id="commandInput" type="text" placeholder="Type a command like: weather in Mumbai" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+
+      <div class="quick-actions">
+        <button data-command="weather in Mumbai">Weather</button>
+        <button data-command="trading news">Trading News</button>
+        <button data-command="news">News</button>
+        <button data-command="show my data">My Data</button>
+        <button data-command="open app calculator">Calculator</button>
+        <button data-command="play youtube lofi songs">YouTube</button>
+      </div>
+
+      <section class="response-panel">
+        <div class="response-head">
+          <h2>Response</h2>
+          <button id="clearHistory" class="ghost-btn">Clear</button>
+        </div>
+        <div id="result" class="result"></div>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

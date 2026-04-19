@@ -1,0 +1,244 @@
+:root {
+  --bg-1: #04131f;
+  --bg-2: #0b2940;
+  --panel: rgba(5, 20, 33, 0.72);
+  --line: rgba(160, 220, 255, 0.18);
+  --text: #f6fbff;
+  --muted: #99b6cc;
+  --accent: #6ce2ff;
+  --accent-2: #2dd4bf;
+  --danger: #ff8a7a;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(108, 226, 255, 0.18), transparent 30%),
+    radial-gradient(circle at bottom, rgba(45, 212, 191, 0.18), transparent 24%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.assistant-panel {
+  width: min(920px, 100%);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+.top-bar,
+.response-head,
+.command-form,
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.top-bar,
+.response-head {
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+.ghost-btn,
+.command-form button,
+.quick-actions button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.orb-wrap {
+  display: grid;
+  place-items: center;
+  padding: 30px 0;
+}
+
+.orb {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.orb-core {
+  position: absolute;
+  inset: 34px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #b1f6ff, #39c2ff 44%, #0e597f 90%);
+  box-shadow:
+    0 0 38px rgba(108, 226, 255, 0.55),
+    inset 0 0 30px rgba(255, 255, 255, 0.25);
+}
+
+.orb-ring {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(173, 241, 255, 0.35);
+  animation: pulse 3.2s infinite ease-in-out;
+}
+
+.ring-two {
+  inset: 0;
+  animation-delay: 0.8s;
+}
+
+.orb.listening .orb-core {
+  animation: shimmer 1.2s infinite ease-in-out;
+}
+
+.orb.listening .orb-ring {
+  border-color: rgba(45, 212, 191, 0.65);
+}
+
+.status-card,
+.response-panel,
+.command-form input {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.status-card,
+.response-panel {
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.status-card {
+  margin-bottom: 18px;
+}
+
+.status-label,
+.muted {
+  color: var(--muted);
+}
+
+.status-text {
+  margin: 6px 0;
+  font-size: 1.15rem;
+}
+
+.command-form {
+  margin: 18px 0;
+}
+
+.command-form input {
+  flex: 1;
+  border-radius: 18px;
+  color: var(--text);
+  padding: 15px 18px;
+  outline: none;
+}
+
+.quick-actions {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.quick-actions button {
+  border-radius: 16px;
+}
+
+.response-panel {
+  min-height: 250px;
+}
+
+.result {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.card {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.card a {
+  color: #9ee9ff;
+}
+
+.timestamp {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.55; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: scale(1); filter: saturate(1); }
+  50% { transform: scale(1.04); filter: saturate(1.4); }
+}
+
+@media (max-width: 700px) {
+  .assistant-panel {
+    padding: 18px;
+  }
+
+  .top-bar,
+  .command-form,
+  .response-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .orb {
+    width: 180px;
+    height: 180px;
+  }
+}
